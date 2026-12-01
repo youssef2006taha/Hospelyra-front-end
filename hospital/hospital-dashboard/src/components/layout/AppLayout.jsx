@@ -1,20 +1,55 @@
+import { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { Outlet } from 'react-router-dom';
-// import Footer from './Footer.jsx';
-// import Navbar from './Navbar.jsx';
-import { staticData } from '../../data/data.js';
-import { useSelector } from 'react-redux';
+import { closeSidebar, setSidebarMode } from '../../features/app/layout/layoutSlice.js';
+import Navbar from './Navbar.jsx';
+import Sidebar from './Sidebar.jsx';
 
-export default function AppLayout() {
-  const language = useSelector((state) => state.lang.current);
-  const { layout } = staticData[language];
+function AppLayout({ data }) {
+  const dispatch = useDispatch();
+  const { sidebarMode, hideSidebar } = useSelector((state) => state.layout);
+  const dir = useSelector((state) => state.lang.dir);
+
+  useEffect(() => {
+    const handleResize = () => {
+      const width = window.innerWidth;
+
+      if (width < 640) {
+        dispatch(setSidebarMode('hidden'));
+        dispatch(closeSidebar());
+      } else if (width < 1024) {
+        dispatch(setSidebarMode('mini'));
+      } else {
+        dispatch(setSidebarMode('full'));
+      }
+    };
+
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [dispatch]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-bg-main text-text-main">
-      {/* <Navbar data={layout.header} navLinks={layout.navLinks} /> */}
-      <main className="flex-1 pt-20">
-        <Outlet />
-      </main>
-      {/* <Footer data={layout.footer} navLinks={layout.navLinks} /> */}
+    <div className="flex min-h-screen bg-bg-main text-text-primary">
+      {sidebarMode === 'hidden' && !hideSidebar && (
+        <button
+          type="button"
+          aria-label="Close navigation"
+          onClick={() => dispatch(closeSidebar())}
+          className="fixed inset-0 z-20 cursor-default bg-slate-950/30 backdrop-blur-[2px]"
+        />
+      )}
+
+      <Sidebar data={data} />
+
+      <div className="relative min-w-0 flex-1">
+        <Navbar data={data} />
+        <main className="min-w-0 p-4 md:p-7 lg:p-9" dir={dir}>
+          <Outlet />
+        </main>
+      </div>
     </div>
   );
 }
+
+export default AppLayout;
