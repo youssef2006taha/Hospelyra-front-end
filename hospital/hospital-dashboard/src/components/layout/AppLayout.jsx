@@ -1,80 +1,55 @@
-import { Menu, X } from 'lucide-react'
-import { useState } from 'react'
-import { NavLink, Outlet } from 'react-router-dom'
-import AppBrand from '../common/AppBrand.jsx'
-import { toggleSidebar } from '../../features/app/appSlice.js'
-import { useAppDispatch } from '../../hooks/useAppDispatch.js'
-import { useAppSelector } from '../../hooks/useAppSelector.js'
-import { pages } from '../../pages/pageConfig.js'
+import { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { Outlet } from 'react-router-dom';
+import { closeSidebar, setSidebarMode } from '../../features/app/layout/layoutSlice.js';
+import Navbar from './Navbar.jsx';
+import Sidebar from './Sidebar.jsx';
 
-function AppLayout() {
-  const dispatch = useAppDispatch()
-  const sidebarOpen = useAppSelector((state) => state.app.sidebarOpen)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+function AppLayout({ data }) {
+  const dispatch = useDispatch();
+  const { sidebarMode, hideSidebar } = useSelector((state) => state.layout);
+  const dir = useSelector((state) => state.lang.dir);
+
+  useEffect(() => {
+    const handleResize = () => {
+      const width = window.innerWidth;
+
+      if (width < 640) {
+        dispatch(setSidebarMode('hidden'));
+        dispatch(closeSidebar());
+      } else if (width < 1024) {
+        dispatch(setSidebarMode('mini'));
+      } else {
+        dispatch(setSidebarMode('full'));
+      }
+    };
+
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [dispatch]);
 
   return (
-    <div className="flex min-h-screen bg-slate-50 text-slate-800">
-      <aside className={`${sidebarOpen ? 'w-64' : 'w-20'} hidden shrink-0 flex-col border-r border-slate-200 bg-white transition-all md:flex`}>
-        <div className="flex h-16 items-center gap-3 border-b border-slate-100 px-5">
-          <AppBrand title="Hospelyra Hospital" compact={!sidebarOpen} />
-        </div>
-        <nav aria-label="Main navigation" className="flex-1 space-y-1 p-3">
-          {pages.map(({ path, title }) => (
-            <NavLink
-              key={path}
-              to={`/${path}`}
-              className={({ isActive }) =>
-                `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
-                  isActive ? 'bg-teal-50 text-teal-700' : 'text-slate-600 hover:bg-slate-50'
-                }`
-              }
-            >
-              <span className="h-2 w-2 shrink-0 rounded-full bg-current opacity-70" />
-              {sidebarOpen && <span>{title}</span>}
-            </NavLink>
-          ))}
-        </nav>
-      </aside>
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-16 items-center gap-3 border-b border-slate-200 bg-white px-4 md:px-7">
-          <button
-            type="button"
-            aria-label="Toggle navigation"
-            onClick={() => {
-              dispatch(toggleSidebar())
-              setMobileMenuOpen((open) => !open)
-            }}
-            className="rounded-lg p-2 text-slate-600 hover:bg-slate-100"
-          >
-            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-          <span className="md:hidden"><AppBrand title="Hospelyra Hospital" /></span>
-          <div className="ml-auto text-sm text-slate-500">Hospital management</div>
-        </header>
-        {mobileMenuOpen && (
-          <nav aria-label="Mobile navigation" className="space-y-1 border-b border-slate-200 bg-white p-3 md:hidden">
-            {pages.map(({ path, title }) => (
-              <NavLink
-                key={path}
-                to={`/${path}`}
-                onClick={() => setMobileMenuOpen(false)}
-                className={({ isActive }) =>
-                  `block rounded-lg px-3 py-2.5 text-sm font-medium ${
-                    isActive ? 'bg-teal-50 text-teal-700' : 'text-slate-600 hover:bg-slate-50'
-                  }`
-                }
-              >
-                {title}
-              </NavLink>
-            ))}
-          </nav>
-        )}
-        <main className="flex-1 p-5 md:p-8">
+    <div className="flex min-h-screen bg-bg-main text-text-primary">
+      {sidebarMode === 'hidden' && !hideSidebar && (
+        <button
+          type="button"
+          aria-label="Close navigation"
+          onClick={() => dispatch(closeSidebar())}
+          className="fixed inset-0 z-20 cursor-default bg-slate-950/30 backdrop-blur-[2px]"
+        />
+      )}
+
+      <Sidebar data={data} />
+
+      <div className="relative min-w-0 flex-1">
+        <Navbar data={data} />
+        <main className="min-w-0 p-4 md:p-7 lg:p-9" dir={dir}>
           <Outlet />
         </main>
       </div>
     </div>
-  )
+  );
 }
 
-export default AppLayout
+export default AppLayout;
