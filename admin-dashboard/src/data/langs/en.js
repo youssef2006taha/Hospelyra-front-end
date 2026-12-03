@@ -21,12 +21,18 @@ export const en = {
         light: 'Light mode enabled',
       },
       stats: [
-        { key: 'total', label: 'Total hospitals', value: '184', trend: '+12%', tint: 'bg-primary-light' },
-        { key: 'pro', label: 'Pro hospitals', value: '96', trend: '+8%', tint: 'bg-success/15' },
-        { key: 'basic', label: 'Basic hospitals', value: '54', trend: '+4%', tint: 'bg-warning/15' },
-        { key: 'pending', label: 'Pending', value: '21', trend: '-3%', tint: 'bg-bg-hover' },
-        { key: 'inactive', label: 'Inactive / expired', value: '13', trend: '-1%', tint: 'bg-danger/15' },
+        { key: 'total', label: 'Total hospitals', tint: 'bg-primary-light' },
+        { key: 'activeSubscriptions', label: 'Active subscriptions', tint: 'bg-success/15' },
+        { key: 'plans', label: 'Active plans', tint: 'bg-warning/15' },
+        { key: 'pending', label: 'Pending hospitals', tint: 'bg-bg-hover' },
+        { key: 'patients', label: 'Total patients', tint: 'bg-danger/15' },
       ],
+      states: {
+        loading: 'Loading dashboard data...',
+        error: 'Could not load the dashboard data. Check the backend connection and try again.',
+        retry: 'Try again',
+        empty: 'No data to show yet.',
+      },
     },
     hospitals: {
       eyebrow: 'Operations',
