@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { Edit3, Eye, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
@@ -255,3 +256,12 @@ function Hospitals({ staticData }) {
 }
 
 export default Hospitals;
+=======
+function Hospitals({ staticData }) {
+  return (
+    <div>{staticData.title ?? 'Hospitals'}</div>
+  )
+}
+
+export default Hospitals
+>>>>>>> a7208523c7ddf738093646fcfa035fb56c135a6a

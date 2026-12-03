@@ -14,6 +14,7 @@ export const en = {
   },
   pages: {
     overview: {
+<<<<<<< HEAD
       eyebrow: 'Dashboard',
       title: 'Overview',
       status: {
@@ -230,5 +231,27 @@ export const en = {
         back: 'Back to login',
       },
     },
+=======
+      overview : 'Overview',
+      quickLook :' Here is a Quick look at the platform statistics.',
+      totalH:'Total Hospitals',
+      pendingH:'Pending Hospitals',
+      activeS:'Active Subscriptions',
+      expiredS:'Expired Subscriptions',
+      recentH:'Recent Hospitals',
+      view:'View all',
+      hName:'Hospital Name',
+      email:'Email',
+      plan:'Plan',
+      status:'Status',
+      recent:'Recent Activities',
+    },
+    hospitals: {},
+    plans: {},
+    settings: {},
+    profile: {},
+    login: {},
+    sendOtp: {},
+>>>>>>> a7208523c7ddf738093646fcfa035fb56c135a6a
   },
 };

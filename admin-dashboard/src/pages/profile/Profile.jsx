@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { LockKeyhole, Mail, UserCircle2 } from 'lucide-react';
 import { useSelector } from 'react-redux';
 
@@ -91,3 +92,12 @@ function Profile({ staticData }) {
 }
 
 export default Profile;
+=======
+function Profile({ staticData }) {
+  return (
+    <div>{staticData.title ?? 'Profile'}</div>
+  )
+}
+
+export default Profile
+>>>>>>> a7208523c7ddf738093646fcfa035fb56c135a6a

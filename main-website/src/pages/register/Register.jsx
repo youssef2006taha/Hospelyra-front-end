@@ -1,101 +1,130 @@
-import { useState } from 'react';
-import { Eye, EyeOff } from 'lucide-react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import CustomInput from '../../components/ui/CustomInput';
 
-function Register({ data }) {
+export default function Register() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  const data = {
+    createNewAccount: 'Create New Account',
+    join: 'Join us',
+    fullName: 'Full Name',
+    exmName: 'Example Name',
+    email: 'Email',
+    password: 'Password',
+    confirmPassword: 'Confirm Password',
+    agree: 'I agree to the terms and privacy policy',
+    createAccount: 'Create Account',
+    haveAccount: 'Already have an account?',
+    login: 'Log in',
+    showPassword: 'Show password',
+    hidePassword: 'Hide password',
+  };
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-bg-main px-4 py-12 text-text-main">
       <div className="w-full max-w-lg rounded-[28px] border border-primary/20 bg-bg-surface p-8 shadow-[0_25px_70px_rgba(38,18,66,0.12)]">
         <div className="mb-8 text-center">
-          <h1 className="mb-2 text-3xl font-black tracking-tight text-primary">{data.createNewAccount}</h1>
+          <h1 className="mb-2 text-3xl font-black tracking-tight text-primary">
+            {data.createNewAccount}
+          </h1>
           <p className="text-sm font-medium text-text-muted">{data.join}</p>
         </div>
 
         <form className="space-y-5">
           <div>
-            <label htmlFor="register-name" className="mb-2 block text-sm font-semibold text-text-muted">
+            <label htmlFor="fullName" className="mb-1.5 block text-sm font-bold text-text-muted">
               {data.fullName}
             </label>
-            <input
-              id="register-name"
+            <CustomInput
               type="text"
+              id="fullName"
               placeholder={data.exmName}
-              className="w-full rounded-2xl border border-text-light/20 bg-bg-secondary px-4 py-3 text-text-main outline-none transition focus:border-primary"
+              required
+              className="w-full rounded-xl border border-primary/20 bg-bg-secondary px-4 py-3 font-medium text-text-main placeholder-text-light transition-all focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
             />
           </div>
 
           <div>
-            <label htmlFor="register-email" className="mb-2 block text-sm font-semibold text-text-muted">
+            <label htmlFor="email" className="mb-1.5 block text-sm font-bold text-text-muted">
               {data.email}
             </label>
-            <input
-              id="register-email"
+            <CustomInput
               type="email"
+              id="email"
               placeholder="name@example.com"
-              className="w-full rounded-2xl border border-text-light/20 bg-bg-secondary px-4 py-3 text-text-main outline-none transition focus:border-primary"
+              required
+              className="w-full rounded-xl border border-primary/20 bg-bg-secondary px-4 py-3 font-medium text-text-main placeholder-text-light transition-all focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
             />
           </div>
 
           <div>
-            <label htmlFor="register-password" className="mb-2 block text-sm font-semibold text-text-muted">
+            <label htmlFor="password" className="mb-1.5 block text-sm font-bold text-text-muted">
               {data.password}
             </label>
             <div className="relative">
-              <input
-                id="register-password"
+              <CustomInput
                 type={showPassword ? 'text' : 'password'}
+                id="password"
                 placeholder="••••••••"
-                className="w-full rounded-2xl border border-text-light/20 bg-bg-secondary px-4 py-3 pr-11 text-text-main outline-none transition focus:border-primary"
+                required
+                className="w-full rounded-xl border border-primary/20 bg-bg-secondary px-4 py-3 pr-11 font-medium text-text-main placeholder-text-light transition-all focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((value) => !value)}
-                className="absolute inset-y-0 right-3 flex items-center text-text-muted"
+                className="absolute inset-y-0 right-3 flex items-center text-sm font-bold text-text-muted"
                 aria-label={showPassword ? data.hidePassword : data.showPassword}
               >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                {showPassword ? 'Hide' : 'Show'}
               </button>
             </div>
           </div>
 
           <div>
-            <label htmlFor="register-confirm" className="mb-2 block text-sm font-semibold text-text-muted">
+            <label htmlFor="confirmPassword" className="mb-1.5 block text-sm font-bold text-text-muted">
               {data.confirmPassword}
             </label>
             <div className="relative">
-              <input
-                id="register-confirm"
+              <CustomInput
                 type={showConfirmPassword ? 'text' : 'password'}
+                id="confirmPassword"
                 placeholder="••••••••"
-                className="w-full rounded-2xl border border-text-light/20 bg-bg-secondary px-4 py-3 pr-11 text-text-main outline-none transition focus:border-primary"
+                required
+                className="w-full rounded-xl border border-primary/20 bg-bg-secondary px-4 py-3 pr-11 font-medium text-text-main placeholder-text-light transition-all focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
               />
               <button
                 type="button"
                 onClick={() => setShowConfirmPassword((value) => !value)}
-                className="absolute inset-y-0 right-3 flex items-center text-text-muted"
+                className="absolute inset-y-0 right-3 flex items-center text-sm font-bold text-text-muted"
                 aria-label={showConfirmPassword ? data.hidePassword : data.showPassword}
               >
-                {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                {showConfirmPassword ? 'Hide' : 'Show'}
               </button>
             </div>
           </div>
 
           <label className="flex items-center gap-3 text-sm text-text-muted">
-            <input type="checkbox" className="h-4 w-4 rounded border-text-light text-primary focus:ring-primary" />
+            <input
+              type="checkbox"
+              required
+              className="h-4 w-4 rounded border-text-light text-primary focus:ring-primary"
+            />
             {data.agree}
           </label>
 
-          <button type="submit" className="w-full rounded-2xl bg-primary px-4 py-3.5 font-bold text-text-inverse transition hover:bg-primary-hover">
+          <button
+            type="submit"
+            className="mt-2 w-full cursor-pointer rounded-xl bg-primary px-4 py-3.5 font-bold text-primary-inverse shadow-md transition-all duration-200 hover:bg-primary-hover active:bg-primary-active"
+          >
             {data.createAccount}
           </button>
         </form>
 
         <p className="mt-8 text-center text-sm font-medium text-text-muted">
           {data.haveAccount}{' '}
-          <Link to="/login" className="font-bold text-primary hover:underline">
+          <Link to="/login" className="font-bold text-primary underline-offset-4 hover:underline">
             {data.login}
           </Link>
         </p>
@@ -103,5 +132,3 @@ function Register({ data }) {
     </div>
   );
 }
-
-export default Register;

@@ -99,6 +99,7 @@ export const en = {
     },
   },
 
+
   auth: {
     sendOtp: {
       title: 'Verify your code',
@@ -116,10 +117,21 @@ export const en = {
       back: 'Back to login',
     },
     login: {
+
+  //  Auth
+
+  auth : {
+    sendOtp : {},
+
+    forgetPassword : {},
+
+    login : {
+
       welcome: 'Welcome back to Hospelyra',
       login: 'Login',
       email: 'Email',
       password: 'Password',
+
       rememberMe: 'Remember me',
       forgotPassword: 'Forgot password?',
       enter: 'Login',
@@ -132,16 +144,36 @@ export const en = {
       createNewAccount: 'Create an account',
       join: 'Join Hospelyra and begin your care experience today',
       fullName: 'Full name',
+
+      register: 'Register',
+      forgotPassword: 'Forget Password?',
+      enter: 'Login',
+      dontHaveAccount: 'You do not have an account?',
+      createNewAccount:'create a new account',
+    },
+
+    register : {
+      createNewAccount:'create a new account',
+      join: 'Join Hospelyra and start your experience today',
+      fullName: 'The full name',
+
       exmName: 'Youssef Taha Abdulaziz',
       email: 'Email',
       password: 'Password',
       confirmPassword: 'Confirm password',
+
       createAccount: 'Create account',
       login: 'Login',
       haveAccount: 'Already have an account?',
       agree: 'I agree to the terms and conditions',
       showPassword: 'Show password',
       hidePassword: 'Hide password',
+
+      createAccount: 'Create Account',
+      login: 'Login',
+      haveAccount: 'Already have an account?',
+
+
     },
   },
 
@@ -219,4 +251,5 @@ export const en = {
       active: 'Active',
     },
   },
-};
+},
+  }}
