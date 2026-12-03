@@ -99,49 +99,38 @@ export const ar = {
     },
   },
 
-  auth: {
-    sendOtp: {
-      title: 'تحقق من الرمز',
-      subtitle: 'أدخل الرمز المكون من 6 أرقام الذي أرسلناه إلى بريدك الإلكتروني أو هاتفك.',
-      resend: 'إعادة إرسال الرمز',
-      countdown: 'إعادة الإرسال خلال 00:30',
-      verify: 'تحقق من الرمز',
-      label: 'رمز التحقق',
-    },
-    forgetPassword: {
-      title: 'استعادة كلمة المرور',
-      subtitle: 'أدخل البريد الإلكتروني المرتبط بحسابك، وسنرسل لك رابط إعادة التعيين.',
-      email: 'البريد الإلكتروني',
-      send: 'إرسال رابط الاستعادة',
-      back: 'العودة لتسجيل الدخول',
-    },
-    login: {
-      welcome: 'مرحبًا بعودتك إلى Hospelyra',
+  //  Auth
+
+  auth : {
+    sendOtp : {},
+
+    forgetPassword : {},
+
+    login : {
+      welcome:'مرحبا بعودتك الي Hospelyra',
       login: 'تسجيل الدخول',
       email: 'البريد الإلكتروني',
       password: 'كلمة المرور',
-      rememberMe: 'تذكرني',
-      forgotPassword: 'هل نسيت كلمة المرور؟',
+      register: 'إنشاء حساب جديد',
+      forgotPassword: 'نسيت كلمة المرور؟',
       enter: 'دخول',
       dontHaveAccount: 'ليس لديك حساب؟',
-      createNewAccount: 'إنشاء حساب جديد',
-      showPassword: 'إظهار كلمة المرور',
-      hidePassword: 'إخفاء كلمة المرور',
+      createNewAccount:'إنشاء حساب جديد',
+      
     },
-    register: {
-      createNewAccount: 'إنشاء حساب جديد',
-      join: 'انضم إلى هوسبيليرا وابدأ تجربتك في الرعاية اليوم',
-      fullName: 'الاسم الكامل',
-      exmName: 'يوسف طه عبدالعزيز',
+
+    register : {
+      createNewAccount:'إنشاء حساب جديد',
+      join:'انضم إلى هوسبيليرا وابدأ تجربتك اليوم',
       email: 'البريد الإلكتروني',
       password: 'كلمة المرور',
+      login: 'تسجيل الدخول',
+      fullName:'الاسم الكامل',
+      exmName: 'يوسف طه عبدالعزيز',
       confirmPassword: 'تأكيد كلمة المرور',
       createAccount: 'إنشاء الحساب',
-      login: 'تسجيل الدخول',
       haveAccount: 'لديك حساب بالفعل؟',
-      agree: 'أوافق على الشروط والأحكام',
-      showPassword: 'إظهار كلمة المرور',
-      hidePassword: 'إخفاء كلمة المرور',
+
     },
   },
 
@@ -220,3 +209,4 @@ export const ar = {
     },
   },
 };
+

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { useRef, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { useSelector } from 'react-redux';
@@ -63,3 +64,12 @@ function SendOtp({ staticData }) {
 }
 
 export default SendOtp;
+=======
+function SendOtp({ staticData }) {
+  return (
+    <div>{staticData.title ?? 'Send OTP'}</div>
+  )
+}
+
+export default SendOtp
+>>>>>>> a7208523c7ddf738093646fcfa035fb56c135a6a

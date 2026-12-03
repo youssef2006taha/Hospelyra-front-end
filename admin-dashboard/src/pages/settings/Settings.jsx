@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { Bell, Globe, Palette, ShieldCheck } from 'lucide-react';
 import { useSelector } from 'react-redux';
 
@@ -69,3 +70,12 @@ function Settings({ staticData }) {
 }
 
 export default Settings;
+=======
+function Settings({ staticData }) {
+  return (
+    <div>{staticData.title ?? 'Settings'}</div>
+  )
+}
+
+export default Settings
+>>>>>>> a7208523c7ddf738093646fcfa035fb56c135a6a

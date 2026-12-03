@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { Check, PencilLine, ToggleLeft, ToggleRight } from 'lucide-react';
 import { useState } from 'react';
 
@@ -76,3 +77,12 @@ function Plans({ staticData }) {
 }
 
 export default Plans;
+=======
+function Plans({ staticData }) {
+  return (
+    <div>{staticData.title ?? 'Plans'}</div>
+  )
+}
+
+export default Plans
+>>>>>>> a7208523c7ddf738093646fcfa035fb56c135a6a

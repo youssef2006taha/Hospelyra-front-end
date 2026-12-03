@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { Eye, EyeOff, ShieldCheck } from 'lucide-react';
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
@@ -74,3 +75,12 @@ function Login({ staticData }) {
 }
 
 export default Login;
+=======
+function Login({ staticData }) {
+  return (
+    <div>{staticData.title ?? 'Login'}</div>
+  )
+}
+
+export default Login
+>>>>>>> a7208523c7ddf738093646fcfa035fb56c135a6a

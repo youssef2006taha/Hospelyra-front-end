@@ -1,8 +1,8 @@
 import axios from "axios";
 
 const apiInstance = axios.create({
-  baseURL: "",
-  timeout: 10000,
+  baseURL: import.meta.env.VITE_API_BASE_URL || "http://localhost:3000/api",
+  timeout: 15000,
   headers: {
     "Content-Type": "application/json",
   },
@@ -16,9 +16,7 @@ apiInstance.interceptors.request.use(
     }
     return config;
   },
-  (error) => {
-    return Promise.reject(error);
-  },
+  (error) => Promise.reject(error),
 );
 
 const api = {
@@ -28,6 +26,8 @@ const api = {
     apiInstance.post(url, data, config).then((res) => res.data),
   patch: (url, data, config = {}) =>
     apiInstance.patch(url, data, config).then((res) => res.data),
+  put: (url, data, config = {}) =>
+    apiInstance.put(url, data, config).then((res) => res.data),
   delete: (url, config = {}) =>
     apiInstance.delete(url, config).then((res) => res.data),
 };

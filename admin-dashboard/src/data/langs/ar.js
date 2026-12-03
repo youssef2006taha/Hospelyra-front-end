@@ -14,6 +14,7 @@ export const ar = {
   },
   pages: {
     overview: {
+<<<<<<< HEAD
       eyebrow: 'لوحة التحكم',
       title: 'نظرة عامة',
       status: {
@@ -230,5 +231,27 @@ export const ar = {
         back: 'العودة لتسجيل الدخول',
       },
     },
+=======
+      overview : 'نظره عامه',
+      quickLook : 'إليك نظرة سريعة على إحصائيات المنصة.',
+      totalH : 'إجمالي المستشفيات',
+      pendingH : 'المستشفيات المعلقة',
+      activeS : 'الاشتراكات النشطة',
+      expiredS : 'الاشتراكات المنتهية',
+      recentH : 'المستشفيات المضافة حديثاً',
+      view : 'عرض الكل',
+      hName : 'اسم المستشفى',
+      email : 'البريد الإلكتروني',
+      plan : 'الخطة',
+      status : 'الحالة',
+      recent : 'الأنشطة الأخيرة',
+    },
+    hospitals: {},
+    plans: {},
+    settings: {},
+    profile: {},
+    login: {},
+    sendOtp: {},
+>>>>>>> a7208523c7ddf738093646fcfa035fb56c135a6a
   },
 };

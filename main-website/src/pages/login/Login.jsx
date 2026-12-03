@@ -11,6 +11,12 @@ function Login({ data }) {
         <div className="mb-8 text-center">
           <h1 className="mb-2 text-3xl font-black tracking-tight text-primary">{data.login}</h1>
           <p className="text-sm font-medium text-text-muted">{data.welcome}</p>
+          <h1 className="text-3xl font-extrabold text-primary tracking-tight mb-2">
+            {data.login}
+          </h1>
+          <p className="text-sm font-medium text-text-muted">
+          {data.welcome}
+          </p> 
         </div>
 
         <form className="space-y-5">
@@ -22,6 +28,7 @@ function Login({ data }) {
               id="login-email"
               type="email"
               placeholder="name@example.com"
+              required
               className="w-full rounded-2xl border border-text-light/20 bg-bg-secondary px-4 py-3 text-text-main outline-none transition focus:border-primary"
             />
           </div>
@@ -58,16 +65,19 @@ function Login({ data }) {
             {data.rememberMe}
           </label>
 
-          <button type="submit" className="w-full rounded-2xl bg-primary px-4 py-3.5 font-bold text-text-inverse transition hover:bg-primary-hover">
-            {data.enter}
+          <button
+            type="submit"
+            className="w-full py-3.5 px-4 bg-primary hover:bg-primary-hover active:bg-primary-active text-primary-inverse font-bold rounded-xl shadow-md transition-all duration-200 mt-2 cursor-pointer"
+          >
+          {data.enter}
           </button>
         </form>
 
         <p className="mt-8 text-center text-sm font-medium text-text-muted">
-          {data.dontHaveAccount}{' '}
-          <Link to="/register" className="font-bold text-primary hover:underline">
-            {data.createNewAccount}
-          </Link>
+        {data.dontHaveAccount}{' '}
+          <a href="/register" className="font-bold text-primary hover:underline underline-offset-4">
+          {data.createNewAccount}
+          </a>
         </p>
       </div>
     </div>
